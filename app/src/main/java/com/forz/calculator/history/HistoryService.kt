@@ -2,7 +2,7 @@ package com.forz.calculator.history
 
 import android.content.Context
 import com.forz.calculator.utils.NumberFormatter.changeSeparatorsExpression
-import java.time.LocalDate
+import java.time.LocalDateTime
 
 typealias HistoryDataListListener = (historyDataList: List<HistoryData>) -> Unit
 
@@ -24,7 +24,7 @@ class HistoryService(context: Context) {
                 id = id,
                 expression = expression,
                 result = result,
-                date = LocalDate.now())
+                dateTime = LocalDateTime.now())
 
             historyDataList = ArrayList(historyDataList)
             historyDataList.add(0, historyData)
@@ -60,7 +60,7 @@ class HistoryService(context: Context) {
                 oldGroupingSeparatorSymbol, newGroupingSeparatorSymbol,
                 oldDecimalSeparatorSymbol, newDecimalSeparatorSymbol
             )
-            HistoryData(historyData.id, newExpression, newResult, historyData.date)
+            HistoryData(historyData.id, newExpression, newResult, historyData.dateTime)
         }
 
         historyDataList = ArrayList(historyDataList)
