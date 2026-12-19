@@ -58,8 +58,8 @@ class DBHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null
                 val expression = it.getString(expressionIndex)
                 val result = it.getString(resultIndex)
                 val date = it.getLong(dateIndex)
-                val localDate = Instant.ofEpochMilli(date).atZone(ZoneId.systemDefault()).toLocalDate()
-                val historyData = HistoryData(id, expression, result, localDate)
+                val localDateTime = Instant.ofEpochMilli(date).atZone(ZoneId.systemDefault()).toLocalDateTime()
+                val historyData = HistoryData(id, expression, result, localDateTime)
                 historyDataList.add(historyData)
             }
         }
