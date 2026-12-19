@@ -4,3 +4,5 @@
 /.kotlin/
 /app/build/
 /app/release/
+/signing/release-key.jks
+/signing/release-key.properties
