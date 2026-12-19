@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -8,17 +10,41 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.marktka.calculatorYou"
+        applicationId = "com.netra.calculator"
         minSdk = 27
         targetSdk = 34
-        versionCode = 33
-        versionName = "3.1.2"
+        versionCode = 34
+        versionName = "First Try with Freebuff"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        // Release signing: uses signing/release-key.properties when present (keep it
+        // private, it is gitignored). Without it, falls back to the key in the repo so
+        // that anyone can still build an installable release.
+        create("release") {
+            val propsFile = rootProject.file("signing/release-key.properties")
+            if (propsFile.exists()) {
+                val props = Properties().apply {
+                    propsFile.inputStream().use { load(it) }
+                }
+                storeFile = rootProject.file(props.getProperty("storeFile"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
+            } else {
+                storeFile = rootProject.file("signing/timestamps-key.jks")
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             isShrinkResources = true
             isMinifyEnabled = true
             proguardFiles(
